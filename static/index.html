@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MockTrading — Paper Trading Simulator</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>📈 MockTrading</h1>
+  <span class="subtitle">practice investing with $10,000 of fake money &amp; real prices</span>
+  <button id="resetBtn" class="ghost" title="Reset portfolio to $10,000">↺ Reset</button>
+</header>
+
+<section class="stats">
+  <div class="stat"><label>Total Value</label><strong id="statTotal">—</strong></div>
+  <div class="stat"><label>Cash</label><strong id="statCash">—</strong></div>
+  <div class="stat"><label>Invested</label><strong id="statInvested">—</strong></div>
+  <div class="stat"><label>Total P&amp;L</label><strong id="statPnl">—</strong></div>
+</section>
+
+<section class="trade-panel card">
+  <h2>Place a trade</h2>
+  <div class="search-row">
+    <input id="searchInput" type="text" placeholder="Search symbol… e.g. AAPL, VOO, BTC" autocomplete="off">
+    <ul id="searchResults" class="search-results hidden"></ul>
+  </div>
+  <div id="selectedQuote" class="quote-line hidden"></div>
+  <div class="trade-row">
+    <button id="buyBtn" class="buy">Buy</button>
+    <input id="qtyInput" type="number" min="0" step="any" placeholder="Quantity (fractions OK)">
+    <button id="sellBtn" class="sell">Sell</button>
+  </div>
+  <div id="tradeMsg" class="msg"></div>
+</section>
+
+<section class="card">
+  <h2>Positions</h2>
+  <table id="positionsTable">
+    <thead><tr>
+      <th>Symbol</th><th>Qty</th><th>Avg Cost</th><th>Price</th>
+      <th>Value</th><th>P&amp;L</th><th></th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <p id="noPositions" class="empty hidden">No positions yet — place your first trade above!</p>
+</section>
+
+<section class="card">
+  <h2>Trade history</h2>
+  <ul id="historyList" class="history"></ul>
+  <p id="noHistory" class="empty hidden">No trades yet.</p>
+</section>
+
+<footer>Prices: Yahoo Finance (stocks/ETFs) &amp; Coinbase (crypto) · refreshes every 10s · not financial advice 🙂</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

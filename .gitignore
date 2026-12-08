@@ -1,0 +1,10 @@
+# portfolio state (personal)
+data/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/server.log
+.playwright-mcp/
+*.png

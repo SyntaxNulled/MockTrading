@@ -1,0 +1,103 @@
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --green: #3fb950;
+  --red: #f85149;
+  --accent: #58a6ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+header h1 { font-size: 1.6rem; }
+.subtitle { color: var(--muted); font-size: .85rem; flex: 1; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.card h2 { font-size: 1rem; margin-bottom: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px;
+}
+.stat label { display: block; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+.stat strong { font-size: 1.3rem; }
+
+input[type="text"], input[type="number"] {
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; font-size: .95rem; outline: none;
+}
+input:focus { border-color: var(--accent); }
+
+.search-row { position: relative; margin-bottom: 10px; }
+#searchInput { width: 100%; }
+.search-results {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 10;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  list-style: none; max-height: 260px; overflow-y: auto; margin-top: 4px;
+}
+.search-results li { padding: 10px 12px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+.search-results li:hover { background: #21262d; }
+.search-results .sym { font-weight: 600; }
+.search-results .meta { color: var(--muted); font-size: .8rem; }
+
+.quote-line { color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
+.quote-line strong { color: var(--text); }
+
+.trade-row { display: flex; gap: 10px; }
+#qtyInput { flex: 1; }
+button {
+  border: none; border-radius: 8px; padding: 10px 20px;
+  font-size: .95rem; font-weight: 600; cursor: pointer; color: #fff;
+}
+.buy { background: var(--green); }
+.sell { background: var(--red); }
+button.ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; font-size: .8rem; }
+button.ghost:hover { color: var(--text); }
+.buy:hover, .sell:hover { filter: brightness(1.15); }
+
+.msg { margin-top: 10px; font-size: .9rem; min-height: 1.2em; }
+.msg.ok { color: var(--green); }
+.msg.err { color: var(--red); }
+
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 500; font-size: .75rem; text-transform: uppercase; }
+td.pos { color: var(--green); }
+td.neg { color: var(--red); }
+.sell-mini { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 3px 10px; font-size: .75rem; }
+.sell-mini:hover { color: var(--red); border-color: var(--red); }
+
+.history { list-style: none; max-height: 320px; overflow-y: auto; }
+.history li { padding: 8px 4px; border-bottom: 1px solid var(--border); font-size: .85rem; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.tag { font-weight: 700; font-size: .7rem; padding: 2px 8px; border-radius: 99px; text-transform: uppercase; }
+.tag.buy { background: rgba(63,185,80,.15); color: var(--green); }
+.tag.sell { background: rgba(248,81,73,.15); color: var(--red); }
+.history .when { color: var(--muted); font-size: .75rem; margin-left: auto; }
+
+.empty { color: var(--muted); font-size: .9rem; padding: 8px 0; }
+.hidden { display: none !important; }
+.pos-text { color: var(--green); }
+.neg-text { color: var(--red); }
+
+footer { color: var(--muted); font-size: .75rem; text-align: center; margin-top: 24px; }
