@@ -1,59 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MockTrading — Paper Trading Simulator</title>
-<link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-<header>
-  <h1>📈 MockTrading</h1>
-  <span class="subtitle">practice investing with $10,000 of fake money &amp; real prices</span>
-  <button id="resetBtn" class="ghost" title="Reset portfolio to $10,000">↺ Reset</button>
-</header>
-
-<section class="stats">
-  <div class="stat"><label>Total Value</label><strong id="statTotal">—</strong></div>
-  <div class="stat"><label>Cash</label><strong id="statCash">—</strong></div>
-  <div class="stat"><label>Invested</label><strong id="statInvested">—</strong></div>
-  <div class="stat"><label>Total P&amp;L</label><strong id="statPnl">—</strong></div>
-</section>
-
-<section class="trade-panel card">
-  <h2>Place a trade</h2>
-  <div class="search-row">
-    <input id="searchInput" type="text" placeholder="Search symbol… e.g. AAPL, VOO, BTC" autocomplete="off">
-    <ul id="searchResults" class="search-results hidden"></ul>
-  </div>
-  <div id="selectedQuote" class="quote-line hidden"></div>
-  <div class="trade-row">
-    <button id="buyBtn" class="buy">Buy</button>
-    <input id="qtyInput" type="number" min="0" step="any" placeholder="Quantity (fractions OK)">
-    <button id="sellBtn" class="sell">Sell</button>
-  </div>
-  <div id="tradeMsg" class="msg"></div>
-</section>
-
-<section class="card">
-  <h2>Positions</h2>
-  <table id="positionsTable">
-    <thead><tr>
-      <th>Symbol</th><th>Qty</th><th>Avg Cost</th><th>Price</th>
-      <th>Value</th><th>P&amp;L</th><th></th>
-    </tr></thead>
-    <tbody></tbody>
-  </table>
-  <p id="noPositions" class="empty hidden">No positions yet — place your first trade above!</p>
-</section>
-
-<section class="card">
-  <h2>Trade history</h2>
-  <ul id="historyList" class="history"></ul>
-  <p id="noHistory" class="empty hidden">No trades yet.</p>
-</section>
-
-<footer>Prices: Yahoo Finance (stocks/ETFs) &amp; Coinbase (crypto) · refreshes every 10s · not financial advice 🙂</footer>
-<script src="/static/app.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MockTrading · Investment lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css"></head>
+<body><header><div><span class="eyebrow">YOUR PERSONAL INVESTMENT LAB</span><h1>MockTrading<span class="badge">PAPER ONLY</span></h1></div><button id="reset">Reset portfolio</button></header>
+<p class="notice">$10,000 virtual USD. No real money. Free quotes can be delayed; market orders require an open session and a quote under 5 minutes old.</p>
+<div id="status" role="status" aria-live="polite">Connecting…</div>
+<section class="stats" aria-label="Portfolio overview"><article><label>Total value</label><strong id="total">—</strong></article><article><label>Available cash</label><strong id="cash">—</strong></article><article><label>Invested</label><strong id="invested">—</strong></article><article><label>Total profit / loss</label><strong id="pnl">—</strong></article></section>
+<main><div class="primary"><section class="card"><div class="heading"><h2>Market explorer</h2><button id="star">+ Watch selected</button></div><label for="search">Find an investment</label><input id="search" placeholder="Search AAPL, SPY, BTC, or a fund name" autocomplete="off"><div id="results" aria-label="Search results"></div><div id="quote">Select an instrument to explore prices.</div><div class="toolbar"><label for="range">History</label><select id="range"><option value="1d">1 day</option><option value="1mo" selected>1 month</option><option value="3mo">3 months</option><option value="1y">1 year</option><option value="5y">5 years</option></select><label for="chartType">Display</label><select id="chartType"><option value="line">Line</option><option value="candle">Candlesticks</option></select></div><div id="priceChart" class="chart"></div><details><summary>Accessible price data</summary><div id="priceData" class="scroll"></div></details></section>
+<section class="card"><h2>Portfolio vs. S&amp;P 500</h2><p class="muted">Portfolio: solid teal · SPY price return: dashed amber. Daily UTC observations while the app runs; benchmark begins at the first observation.</p><div id="performanceChart" class="chart"></div><div id="metrics" class="metrics"></div><details><summary>Performance data</summary><div id="performanceData" class="scroll"></div></details><div id="milestones" class="milestones"></div></section>
+<section class="card"><h2>Your holdings</h2><div id="positions" class="scroll"></div></section>
+<section class="card"><h2>Trade journal</h2><p class="muted">Record your reasoning, then revisit it. You do not need to trade every day to learn.</p><div id="history"></div></section></div>
+<aside><section class="card"><h2>Plan a trade</h2><form id="tradeForm"><label for="side">Action</label><select id="side"><option value="buy">Buy</option><option value="sell">Sell</option></select><label for="orderType">Order type</label><select id="orderType"><option value="market">Market</option><option value="limit">Limit (good until cancelled)</option></select><label for="qty">Quantity (fractions allowed)</label><input id="qty" type="number" min="0.00000001" step="any" required><div id="limitWrap" hidden><label for="limit">Limit price (USD)</label><input id="limit" type="number" min="0.00000001" step="any"></div><label for="note">Why this trade?</label><textarea id="note" maxlength="2000" rows="3" placeholder="My thesis, risks, and review date…"></textarea><p id="estimate" class="muted">Select an instrument and quantity.</p><button class="accent" type="submit" id="submit">Review simulated order</button><p id="tradeMessage" role="status" aria-live="polite"></p></form><p class="muted small">Limit orders check every ~10s while the server runs. No funds/shares reserved; orders wait if resources are insufficient. Quote-based fills do not model liquidity or partial fills.</p></section>
+<section class="card"><h2>Watchlist</h2><div id="watchlist"></div></section><section class="card"><h2>Pending orders</h2><div id="orders"></div></section><section class="card"><h2>Execution settings</h2><form id="settingsForm"><label for="fee">Flat fee per fill (USD)</label><input id="fee" type="number" min="0" max="100" step="0.01"><label for="slippage">Slippage (basis points)</label><input id="slippage" type="number" min="0" max="500" step="0.1"><button type="submit">Save settings</button></form><p class="muted small">5 bps = 0.05%. Buy prices rise; sell prices fall. Fees count toward cost basis. Changes also apply to pending orders.</p></section><section class="card"><h2>Simulated dividends</h2><p class="muted small">Synthetic cash credited on a reported ex-date, not the actual payment date. Uses shares held before that event. No taxes or reinvestment; checks hourly and looks back one month.</p><div id="dividends"></div></section></aside></main><footer>Learning, not financial advice. Stocks &amp; ETFs: Yahoo Finance · Crypto: Coinbase. Indices, futures, options and non-USD assets are research-only. No leverage or short selling.</footer><script src="/static/app.js"></script></body></html>

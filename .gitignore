@@ -5,6 +5,11 @@ data/
 __pycache__/
 *.pyc
 .venv/
-venv/server.log
+venv/
+*.log
+.env
+.env.*
+!.env.example
+WORK_STATUS.md
 .playwright-mcp/
 *.png
